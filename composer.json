@@ -10,7 +10,7 @@
         "phpunit/phpunit": "^9.0",
         "yoast/phpunit-polyfills": "^1.0",
         "dealerdirect/phpcodesniffer-composer-installer": "^0.7.0",
-        "wp-coding-standards/wpcs": "^2.3",
+        "wp-coding-standards/wpcs": "^3.4.1",
         "phpcompatibility/phpcompatibility-wp": "^2.1",
         "wp-cli/i18n-command": "^2.4"
     },
