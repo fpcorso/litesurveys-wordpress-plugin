@@ -3,12 +3,11 @@
 	"version": "2.1.1",
 	"scripts": {
 	  "build": "npm run minify-js && npm run minify-css",
-	  "minify-js": "terser resources/js/admin.js -o resources/js/admin.min.js && terser resources/js/frontend.js -o resources/js/frontend.min.js",
-	  "minify-css": "cleancss -o resources/css/admin.min.css resources/css/admin.css && cleancss -o resources/css/frontend.min.css resources/css/frontend.css"
+	  "minify-js": "esbuild resources/js/admin.js --minify --outfile=resources/js/admin.min.js && esbuild resources/js/frontend.js --minify --outfile=resources/js/frontend.min.js",
+	  "minify-css": "esbuild resources/css/admin.css --minify --outfile=resources/css/admin.min.css && esbuild resources/css/frontend.css --minify --outfile=resources/css/frontend.min.css"
 	},
 	"devDependencies": {
-	  "clean-css-cli": "^5.6.3",
-	  "terser": "^5.51.4"
+	  "esbuild": "^0.28.2"
 	},
 	"private": true,
 	"engines": {
