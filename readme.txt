@@ -1,10 +1,10 @@
 === LiteSurveys ===
 Contributors: fpcorso
 Tags: surveys, polls, sales, marketing, popup
-Requires at least: 6.3
+Requires at least: 6.4
 Tested up to: 6.8.1
 Stable tag: 2.1.1
-Requires PHP: 8.0
+Requires PHP: 8.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
