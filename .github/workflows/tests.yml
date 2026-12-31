@@ -12,7 +12,7 @@ jobs:
     
     services:
       mysql:
-        image: mysql:8.0
+        image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: root
           MYSQL_DATABASE: wordpress_test
@@ -25,6 +25,7 @@ jobs:
           --health-retries=3
 
     strategy:
+      fail-fast: false
       matrix:
         php-versions: ['8.2']
         wordpress-versions: ['6.7', '6.6', '6.5', '6.4']
@@ -41,7 +42,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
-          extensions: mysql, mysqli
+          extensions: mysqli
           coverage: xdebug
           tools: composer
 
