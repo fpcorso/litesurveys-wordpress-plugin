@@ -4,7 +4,7 @@
  * Description: Adds simple one-question surveys to your WordPress site
  * Version: 2.1.1
  * Requires at least: 6.7
- * Requires PHP: 8.2
+ * Requires PHP: 8.3
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Author: LiteSurveys
