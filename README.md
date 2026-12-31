@@ -25,8 +25,8 @@ However, you can also manually install from this GitHub repo using the following
 
 ### Requirements
 
-- PHP 8.1 or higher
-- WordPress 6.4 or higher
+- PHP 8.3 or higher
+- WordPress 6.7 or higher (tested up to 7.2)
 - Node.js 24.x LTS (for development)
 - Composer (for development)
 
