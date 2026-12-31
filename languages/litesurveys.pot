@@ -1,32 +1,33 @@
-# Copyright (C) 2025 LiteSurveys
+# Copyright (C) 2026 LiteSurveys
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-31T15:54:54+00:00\n"
 "Project-Id-Version: LiteSurveys 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/litesurveys-wordpress-plugin\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-05-03T17:35:56+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: litesurveys\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #. Author of the plugin
-#: litesurveys-wordpress-plugin.php
+#: litesurveys-wordpress-plugin.php:5
+#: litesurveys-wordpress-plugin.php:19
 msgid "LiteSurveys"
 msgstr ""
 
 #. Description of the plugin
-#: litesurveys-wordpress-plugin.php
+#: litesurveys-wordpress-plugin.php:7
 msgid "Adds simple one-question surveys to your WordPress site"
 msgstr ""
 
 #. Author URI of the plugin
-#: litesurveys-wordpress-plugin.php
+#: litesurveys-wordpress-plugin.php:21
 msgid "https://litesurveys.com"
 msgstr ""
 
@@ -130,10 +131,12 @@ msgid "← Back to Surveys"
 msgstr ""
 
 #: views/admin/survey-edit.php:131
+#, php-format
 msgid "More targeting options coming soon! Want to show your survey on specific pages? <a href=\"%s\" target=\"_blank\">Let us know</a> what targeting options would be most useful for you."
 msgstr ""
 
 #: views/admin/survey-edit.php:177
+#, php-format
 msgid "More trigger options coming soon! Want to show your survey on exit intent or scroll? <a href=\"%s\" target=\"_blank\">Let us know</a> what trigger options would help you collect better feedback."
 msgstr ""
 
@@ -150,6 +153,7 @@ msgid "Save & Publish Survey"
 msgstr ""
 
 #: views/admin/survey-submissions.php:11
+#, php-format
 msgid "Submissions: %s"
 msgstr ""
 
@@ -175,12 +179,14 @@ msgstr ""
 
 #. translators: 1: Number of results, 2: Search query
 #: views/admin/survey-submissions.php:61
+#, php-format
 msgid "%1$s result found for \"%2$s\""
 msgid_plural "%1$s results found for \"%2$s\""
 msgstr[0] ""
 msgstr[1] ""
 
 #: views/admin/survey-submissions.php:72
+#, php-format
 msgid "%s submission"
 msgid_plural "%s submissions"
 msgstr[0] ""
