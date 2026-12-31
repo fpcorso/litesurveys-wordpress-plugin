@@ -29,7 +29,7 @@ jobs:
         run: wp i18n make-pot . languages/litesurveys.pot --exclude="node_modules/,vendor/,tests/"
 
       - name: Generate JSON translations for JavaScript
-        run: wp i18n make-json languages --no-purge
+        run: wp i18n make-json languages
 
       - name: Commit translation files
         uses: stefanzweifel/git-auto-commit-action@v7
