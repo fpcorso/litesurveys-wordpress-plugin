@@ -34,7 +34,7 @@ class LSAPP_LiteSurveys {
 	/**
 	 * The single instance of the class.
 	 *
-	 * @var LSAPP_LiteSurveys
+	 * @var LSAPP_LiteSurveys|null
 	 */
 	private static $instance = null;
 
@@ -909,11 +909,7 @@ class LSAPP_LiteSurveys {
 	 * @param array $data The data to be sanitized and stored as JSON.
 	 * @return string|false Sanitized JSON string or false on failure.
 	 */
-	private function sanitize_json_data($data) {
-		if (!is_array($data)) {
-			return false;
-		}
-
+	private function sanitize_json_data(array $data) {
 		array_walk_recursive($data, function(&$value) {
 			if (is_string($value)) {
 				$value = sanitize_text_field($value);
