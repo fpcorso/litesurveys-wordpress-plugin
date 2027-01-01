@@ -12,7 +12,9 @@
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
         "wp-coding-standards/wpcs": "^3.4.1",
         "phpcompatibility/phpcompatibility-wp": "^2.1.8",
-        "wp-cli/i18n-command": "^3.1.1"
+        "wp-cli/i18n-command": "^3.1.1",
+        "phpstan/phpstan": "^2.1",
+        "szepeviktor/phpstan-wordpress": "^2.0"
     },
     "config": {
         "allow-plugins": {
@@ -24,6 +26,7 @@
         "phpcs": "phpcs --standard=WordPress",
         "phpcs-fix": "phpcbf --standard=WordPress",
         "phpcompat": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 8.3-",
+        "phpstan": "phpstan analyse --memory-limit=512M",
         "make-pot": "wp i18n make-pot . languages/litesurveys.pot --exclude=node_modules,vendor,tests",
         "make-json": "wp i18n make-json languages",
         "translate": [
@@ -36,7 +39,8 @@
         "coverage": "phpunit --coverage-html coverage-report",
         "lint": [
             "@phpcs",
-            "@phpcompat"
+            "@phpcompat",
+            "@phpstan"
         ],
         "format": [
             "@phpcs-fix"

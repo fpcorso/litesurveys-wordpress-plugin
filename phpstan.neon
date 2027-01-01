@@ -1,0 +1,13 @@
+parameters:
+  level: 1
+  paths:
+    - litesurveys-wordpress-plugin.php
+    - includes
+    - uninstall.php
+  excludePaths:
+    - vendor (?)
+    - node_modules (?)
+    - tests (?)
+
+includes:
+  - vendor/szepeviktor/phpstan-wordpress/extension.neon
