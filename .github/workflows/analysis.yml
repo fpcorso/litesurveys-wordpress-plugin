@@ -7,8 +7,8 @@ on:
     branches: [ main ]
 
 jobs:
-  analysis:
-    name: Analysis
+  phpstan:
+    name: PHPStan
     runs-on: ubuntu-latest
 
     steps:
@@ -26,6 +26,23 @@ jobs:
 
       - name: Run PHPStan
         run: composer phpstan
+
+  rector:
+    name: Rector
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+
+      - name: Install dependencies
+        run: composer install --no-interaction
 
       - name: Cache Rector
         uses: actions/cache@v6
