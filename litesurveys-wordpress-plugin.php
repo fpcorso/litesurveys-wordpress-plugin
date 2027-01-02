@@ -73,9 +73,7 @@ class LSAPP_LiteSurveys {
 	 * @return LSAPP_LiteSurveys Main instance
 	 */
 	public static function get_instance() {
-		if ( is_null( self::$instance ) ) {
-			self::$instance = new self();
-		}
+		self::$instance ??= new self();
 		return self::$instance;
 	}
 
@@ -100,25 +98,25 @@ class LSAPP_LiteSurveys {
 	 */
 	private function init_hooks() {
 		// Setting up plugin upon activation.
-		register_activation_hook( __FILE__, array( $this, 'activate_plugin' ) );
+		register_activation_hook( __FILE__, $this->activate_plugin(...) );
 
 		// Load translations.
-		add_action( 'init', array( $this, 'load_textdomain' ) );
+		add_action( 'init', $this->load_textdomain(...) );
 
 		// Add Admin code.
-		add_action( 'admin_menu', array( $this, 'add_admin_menu' ) );
-		add_action( 'admin_post_save_survey', array( $this, 'handle_save_survey' ) );
-		add_action( 'admin_post_delete_survey', array( $this, 'handle_delete_survey' ) );
-		add_action( 'admin_post_delete_submission', array( $this, 'handle_delete_submission' ) );
-		add_action( 'admin_notices', array( $this, 'display_admin_notices' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
-		add_filter( 'plugin_action_links', array( $this, 'plugin_action_links' ), 10, 2 );
+		add_action( 'admin_menu', $this->add_admin_menu(...) );
+		add_action( 'admin_post_save_survey', $this->handle_save_survey(...) );
+		add_action( 'admin_post_delete_survey', $this->handle_delete_survey(...) );
+		add_action( 'admin_post_delete_submission', $this->handle_delete_submission(...) );
+		add_action( 'admin_notices', $this->display_admin_notices(...) );
+		add_action( 'admin_enqueue_scripts', $this->enqueue_admin_assets(...) );
+		add_filter( 'plugin_action_links', $this->plugin_action_links(...), 10, 2 );
 
 		// Add REST API endpoints.
-		add_action( 'rest_api_init', array( $this->rest_api, 'register_rest_routes' ) );
+		add_action( 'rest_api_init', $this->rest_api->register_rest_routes(...) );
 
 		// Add frontend script.
-		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
+		add_action( 'wp_enqueue_scripts', $this->enqueue_frontend_assets(...) );
 	}
 
 	/**
@@ -228,7 +226,7 @@ class LSAPP_LiteSurveys {
 	 * @param string $hook The current admin page.
 	 */
 	public function enqueue_admin_assets( $hook ) {
-		if ( false === strpos( $hook, 'litesurveys' ) ) {
+		if ( !str_contains( $hook, 'litesurveys' ) ) {
 			return;
 		}
 
@@ -239,14 +237,14 @@ class LSAPP_LiteSurveys {
 			wp_enqueue_style(
 				'litesurveys-admin',
 				$this->plugin_url . "resources/css/admin{$suffix}.css",
-				array(),
+				[],
 				self::VERSION
 			);
 
 			wp_enqueue_script(
 				'litesurveys-admin',
 				$this->plugin_url . "resources/js/admin{$suffix}.js",
-				array( 'jquery' ),
+				[ 'jquery' ],
 				self::VERSION,
 				true
 			);
@@ -264,7 +262,7 @@ class LSAPP_LiteSurveys {
 			'LiteSurveys',
 			'manage_options',
 			'LSAPP_litesurveys',
-			array( $this, 'render_admin_page' ),
+			$this->render_admin_page(...),
 			'dashicons-chart-bar',
 			30
 		);
@@ -312,7 +310,7 @@ class LSAPP_LiteSurveys {
 				// Get search term if present
                 $search = isset($_GET['s']) ? sanitize_text_field(wp_unslash($_GET['s'])) : '';
                 $search_where = '';
-                $search_params = array($survey_id);
+                $search_params = [$survey_id];
 
                 if (!empty($search)) {
                     $search_where = " AND (r.content LIKE %s OR s.page LIKE %s)";
@@ -392,32 +390,32 @@ class LSAPP_LiteSurveys {
 
 				// Set defaults for new survey.
 				if ( ! $survey ) {
-					$survey = (object) array(
+					$survey = (object) [
 						'name'                => '',
 						'active'             => false,
 						'submit_message'     => 'Thanks! I appreciate you taking the time to respond.',
-						'targeting_settings' => (object) array(
-							'targets'  => (object) array(
+						'targeting_settings' => (object) [
+							'targets'  => (object) [
 								'show'     => 'all',
-								'includes' => array(),
-								'excludes' => array(),
-							),
-							'trigger'  => array(
-								(object) array(
+								'includes' => [],
+								'excludes' => [],
+							],
+							'trigger'  => [
+								(object) [
 									'type'        => 'auto',
 									'auto_timing' => 5,
-								),
-							),
-						),
-						'appearance_settings' => (object) array(
+								],
+							],
+						],
+						'appearance_settings' => (object) [
 							'horizontal_position' => 'right',
-						),
-						'question'           => (object) array(
+						],
+						'question'           => (object) [
 							'type'    => 'multiple-choice',
 							'content' => '',
-							'answers' => array( '', '', '' ),
-						),
-					);
+							'answers' => [ '', '', '' ],
+						],
+					];
 				}
 				include $this->plugin_path . 'views/admin/survey-edit.php';
 				break;
@@ -457,26 +455,26 @@ class LSAPP_LiteSurveys {
 			}
 
 			// Prepare targeting settings.
-			$targeting_settings = array(
-				'targets' => array(
+			$targeting_settings = [
+				'targets' => [
 					'show'     => sanitize_text_field( wp_unslash( $_POST['targeting_show'] ) ),
 					'includes' => isset( $_POST['includes'] ) ?
-						array_map( 'sanitize_text_field', wp_unslash( $_POST['includes'] ) ) : array(),
+						array_map( sanitize_text_field(...), wp_unslash( $_POST['includes'] ) ) : [],
 					'excludes' => isset( $_POST['excludes'] ) ?
-						array_map( 'sanitize_text_field', wp_unslash( $_POST['excludes'] ) ) : array(),
-				),
-				'trigger' => array(
-					array(
+						array_map( sanitize_text_field(...), wp_unslash( $_POST['excludes'] ) ) : [],
+				],
+				'trigger' => [
+					[
 						'type'        => sanitize_text_field( wp_unslash( $_POST['trigger_type'] ) ),
 						'auto_timing' => absint( $_POST['auto_timing'] ),
-					),
-				),
-			);
+					],
+				],
+			];
 
 			// Prepare appearance settings.
-			$appearance_settings = array(
+			$appearance_settings = [
 				'horizontal_position' => sanitize_text_field( wp_unslash( $_POST['horizontal_position'] ) ),
-			);
+			];
 
 			// Sanitize JSON data.
 			$targeting_json   = $this->sanitize_json_data( $targeting_settings );
@@ -487,29 +485,29 @@ class LSAPP_LiteSurveys {
 			}
 
 			// Prepare survey data.
-			$survey_data = array(
+			$survey_data = [
 				'name'                => sanitize_text_field( wp_unslash( $_POST['survey_name'] ) ),
 				'submit_message'      => sanitize_textarea_field( wp_unslash( $_POST['submit_message'] ) ),
 				'active'             => ( 'publish' === $save_type ),
 				'targeting_settings'  => $targeting_json,
 				'appearance_settings' => $appearance_json,
-			);
+			];
 
 			// Prepare answers for multiple choice.
-			$answers = array();
+			$answers = [];
 			if ( 'multiple-choice' === $_POST['question_type'] && ! empty( $_POST['answers'] ) ) {
-				$answers = array_filter( array_map( 'sanitize_text_field', wp_unslash( $_POST['answers'] ) ) );
+				$answers = array_filter( array_map( sanitize_text_field(...), wp_unslash( $_POST['answers'] ) ) );
 				if ( count( $answers ) < 2 ) {
 					throw new Exception( __( 'Multiple choice questions must have at least 2 answers.', 'litesurveys' ) );
 				}
 			}
 
 			// Prepare question data.
-			$question_data = array(
+			$question_data = [
 				'type'    => sanitize_text_field( wp_unslash( $_POST['question_type'] ) ),
 				'content' => sanitize_textarea_field( wp_unslash( $_POST['question_content'] ) ),
 				'answers' => $this->sanitize_json_data( $answers ),
-			);
+			];
 
 			// Start transaction.
 			$wpdb->query( 'START TRANSACTION' );
@@ -519,7 +517,7 @@ class LSAPP_LiteSurveys {
 				$result = $wpdb->update(
 					$wpdb->prefix . 'litesurveys_surveys',
 					$survey_data,
-					array( 'id' => $survey_id )
+					[ 'id' => $survey_id ]
 				);
 
 				if ( false === $result ) {
@@ -538,7 +536,7 @@ class LSAPP_LiteSurveys {
 					$result = $wpdb->update(
 						$wpdb->prefix . 'litesurveys_questions',
 						$question_data,
-						array( 'id' => $existing_question->id )
+						[ 'id' => $existing_question->id ]
 					);
 					if ( false === $result ) {
 						throw new Exception( __( 'Failed to update survey question.', 'litesurveys' ) );
@@ -573,12 +571,12 @@ class LSAPP_LiteSurveys {
 			$this->clear_survey_caches();
 
 			// Build redirect arguments.
-			$redirect_args = array(
+			$redirect_args = [
 				'page'    => 'LSAPP_litesurveys',
 				'action'  => 'edit',
 				'id'      => $survey_id,
 				'message' => 'publish' === $save_type ? 'survey-published' : 'survey-saved',
-			);
+			];
 
 			// Redirect with success message.
 			wp_safe_redirect( add_query_arg( $redirect_args, admin_url( 'admin.php' ) ) );
@@ -590,13 +588,13 @@ class LSAPP_LiteSurveys {
 
 			wp_safe_redirect(
 				add_query_arg(
-					array(
+					[
 						'page'    => 'LSAPP_litesurveys',
 						'action'  => $survey_id ? 'edit' : 'new',
 						'id'      => $survey_id,
 						'message' => 'error',
 						'error'   => rawurlencode( $e->getMessage() ),
-					),
+					],
 					admin_url( 'admin.php' )
 				)
 			);
@@ -628,10 +626,10 @@ class LSAPP_LiteSurveys {
 			// Soft delete the survey
 			$result = $wpdb->update(
 				$wpdb->prefix . 'litesurveys_surveys',
-				array('deleted_at' => current_time('mysql')),
-				array('id' => $survey_id),
-				array('%s'),
-				array('%d')
+				['deleted_at' => current_time('mysql')],
+				['id' => $survey_id],
+				['%s'],
+				['%d']
 			);
 
 			if ($result === false) {
@@ -641,10 +639,10 @@ class LSAPP_LiteSurveys {
 			// Soft delete associated questions
 			$wpdb->update(
 				$wpdb->prefix . 'litesurveys_questions',
-				array('deleted_at' => current_time('mysql')),
-				array('survey_id' => $survey_id),
-				array('%s'),
-				array('%d')
+				['deleted_at' => current_time('mysql')],
+				['survey_id' => $survey_id],
+				['%s'],
+				['%d']
 			);
 
 			// Commit transaction
@@ -655,10 +653,10 @@ class LSAPP_LiteSurveys {
 
 			// Redirect with success message
 			wp_safe_redirect(add_query_arg(
-				array(
+				[
 					'page' => 'LSAPP_litesurveys',
 					'message' => 'survey-deleted'
-				),
+				],
 				admin_url('admin.php')
 			));
 			exit;
@@ -669,11 +667,11 @@ class LSAPP_LiteSurveys {
 
 			// Redirect with error message
 			wp_safe_redirect(add_query_arg(
-				array(
+				[
 					'page' => 'LSAPP_litesurveys',
 					'message' => 'error',
 					'error' => urlencode($e->getMessage())
-				),
+				],
 				admin_url('admin.php')
 			));
 			exit;
@@ -705,10 +703,10 @@ class LSAPP_LiteSurveys {
 			// Soft delete the submission
 			$result = $wpdb->update(
 				$wpdb->prefix . 'litesurveys_submissions',
-				array('deleted_at' => current_time('mysql')),
-				array('id' => $submission_id),
-				array('%s'),
-				array('%d')
+				['deleted_at' => current_time('mysql')],
+				['id' => $submission_id],
+				['%s'],
+				['%d']
 			);
 	
 			if ($result === false) {
@@ -718,10 +716,10 @@ class LSAPP_LiteSurveys {
 			// Soft delete associated responses
 			$wpdb->update(
 				$wpdb->prefix . 'litesurveys_responses',
-				array('deleted_at' => current_time('mysql')),
-				array('submission_id' => $submission_id),
-				array('%s'),
-				array('%d')
+				['deleted_at' => current_time('mysql')],
+				['submission_id' => $submission_id],
+				['%s'],
+				['%d']
 			);
 	
 			// Commit transaction
@@ -729,12 +727,12 @@ class LSAPP_LiteSurveys {
 	
 			// Redirect with success message
 			wp_safe_redirect(add_query_arg(
-				array(
+				[
 					'page' => 'LSAPP_litesurveys',
 					'action' => 'view-responses',
 					'id' => $survey_id,
 					'message' => 'submission-deleted'
-				),
+				],
 				admin_url('admin.php')
 			));
 			exit;
@@ -745,13 +743,13 @@ class LSAPP_LiteSurveys {
 	
 			// Redirect with error message
 			wp_safe_redirect(add_query_arg(
-				array(
+				[
 					'page' => 'LSAPP_litesurveys',
 					'action' => 'view-responses',
 					'id' => $survey_id,
 					'message' => 'error',
 					'error' => urlencode($e->getMessage())
-				),
+				],
 				admin_url('admin.php')
 			));
 			exit;
@@ -821,21 +819,21 @@ class LSAPP_LiteSurveys {
 		wp_enqueue_style(
 			'litesurveys-frontend',
 			$this->plugin_url . "resources/css/frontend{$suffix}.css",
-			array(),
+			[],
 			self::VERSION
 		);
 		
 		wp_enqueue_script(
 			'litesurveys-frontend',
 			$this->plugin_url . "resources/js/frontend{$suffix}.js",
-			array(),
+			[],
 			self::VERSION,
 			true
 		);
 		
-		wp_localize_script('litesurveys-frontend', 'liteSurveysSettings', array(
+		wp_localize_script('litesurveys-frontend', 'liteSurveysSettings', [
 			'ajaxUrl' => rest_url('litesurveys/v1/')
-		));
+		]);
 	}
 
 	/**
@@ -853,7 +851,7 @@ class LSAPP_LiteSurveys {
 		if ( in_array( $plugin_file, $plugin_files, true ) ) {
 			$surveys_url = esc_url( admin_url( 'admin.php?page=LSAPP_litesurveys' ) );
 			$surveys_link = sprintf( '<a href="%s">%s</a>', $surveys_url, __( 'Surveys', 'litesurveys' ) );
-			$actions = array_merge( array( 'surveys' => $surveys_link ), $actions );
+			$actions = array_merge( [ 'surveys' => $surveys_link ], $actions );
 		}
 		return $actions;
 	}
@@ -910,7 +908,7 @@ class LSAPP_LiteSurveys {
 	 * @return string|false Sanitized JSON string or false on failure.
 	 */
 	private function sanitize_json_data(array $data) {
-		array_walk_recursive($data, function(&$value) {
+		array_walk_recursive($data, function(&$value): void {
 			if (is_string($value)) {
 				$value = sanitize_text_field($value);
 			} elseif (is_int($value)) {

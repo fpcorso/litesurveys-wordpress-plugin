@@ -4,6 +4,7 @@
 .gitignore
 .distignore
 .editorconfig
+.wordpress-org/
 bin/
 node_modules/
 tests/
@@ -15,6 +16,7 @@ package-lock.json
 composer.json
 composer.lock
 phpunit.xml
+phpunit.xml.dist
 phpunit-multisite.xml
 
 # GitHub specific files
@@ -30,6 +32,8 @@ README.md
 .prettierrc
 .stylelintrc
 phpcs.xml
+phpstan.neon
+rector.php
 *.yml
 
 # Temp files
@@ -38,3 +42,6 @@ phpcs.xml
 *.zip
 .DS_Store
 Thumbs.db
+.phpunit.result.cache
+coverage.xml
+coverage-report/

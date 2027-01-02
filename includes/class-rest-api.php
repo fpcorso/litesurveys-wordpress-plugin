@@ -32,28 +32,28 @@ class LSAPP_REST_API {
 		register_rest_route(
 			self::REST_NAMESPACE,
 			'/surveys',
-			array(
+			[
 				'methods'             => 'GET',
-				'callback'            => array( $this, 'get_active_surveys' ),
+				'callback'            => [ $this, 'get_active_surveys' ],
 				'permission_callback' => '__return_true', // Public endpoint is fine as it only returns active surveys.
-			)
+			]
 		);
 
 		register_rest_route(
 			self::REST_NAMESPACE,
 			'/surveys/(?P<id>\d+)/submissions',
-			array(
+			[
 				'methods'             => 'POST',
-				'callback'            => array( $this, 'save_submission' ),
+				'callback'            => [ $this, 'save_submission' ],
 				'permission_callback' => '__return_true', // Public endpoint needed for frontend submissions.
-				'args'                => array(
-					'id' => array(
+				'args'                => [
+					'id' => [
 						'validate_callback' => function( $param ) {
 							return is_numeric( $param ) && $param > 0;
 						},
-					),
-				),
-			)
+					],
+				],
+			]
 		);
 	}
 
@@ -89,7 +89,7 @@ class LSAPP_REST_API {
 			);
 
 			if ( empty( $surveys ) ) {
-				return new WP_REST_Response( array(), 200 );
+				return new WP_REST_Response( [], 200 );
 			}
 
 			// Format the response data
@@ -101,26 +101,26 @@ class LSAPP_REST_API {
 					$answers = json_decode( $survey->question_answers );
 
 					// Handle case where json_decode returns null
-					$targeting_settings = $targeting_settings ? $targeting_settings : new stdClass();
-					$appearance_settings = $appearance_settings ? $appearance_settings : new stdClass();
-					$answers = $answers ? $answers : array();
+					$targeting_settings = $targeting_settings ?: new stdClass();
+					$appearance_settings = $appearance_settings ?: new stdClass();
+					$answers = $answers ?: [];
 
-					return array(
+					return [
 						'id' => (int) $survey->id,
 						'name' => sanitize_text_field( $survey->name ),
 						'active' => (bool) $survey->active,
 						'submit_message' => wp_kses_post( $survey->submit_message ),
 						'targeting_settings' => $targeting_settings,
 						'appearance_settings' => $appearance_settings,
-						'questions' => array(
-							array(
+						'questions' => [
+							[
 								'id' => (int) $survey->question_id,
 								'type' => sanitize_text_field( $survey->question_type ),
 								'content' => wp_kses_post( $survey->question_content ),
 								'answers' => $answers,
-							),
-						),
-					);
+							],
+						],
+					];
 				},
 				$surveys
 			);
@@ -149,10 +149,10 @@ class LSAPP_REST_API {
 		if ( ! isset( $body['responses'] ) || ! is_array( $body['responses'] ) ||
 			empty( $body['responses'] ) || ! isset( $body['page'] ) ) {
 			return new WP_REST_Response(
-				array(
+				[
 					'status'  => 'error',
 					'message' => 'Invalid submission data',
-				),
+				],
 				400
 			);
 		}
@@ -172,10 +172,10 @@ class LSAPP_REST_API {
 
 			if ( ! $survey ) {
 				return new WP_REST_Response(
-					array(
+					[
 						'status'  => 'error',
 						'message' => 'Survey not found or inactive',
-					),
+					],
 					404
 				);
 			}
@@ -184,10 +184,10 @@ class LSAPP_REST_API {
 			$response = $body['responses'][0];
 			if ( ! isset( $response['question_id'] ) || ! isset( $response['content'] ) ) {
 				return new WP_REST_Response(
-					array(
+					[
 						'status'  => 'error',
 						'message' => 'Invalid response data',
-					),
+					],
 					400
 				);
 			}
@@ -195,10 +195,10 @@ class LSAPP_REST_API {
 			// Validate question ID matches.
 			if ( (int) $response['question_id'] !== (int) $survey->question_id ) {
 				return new WP_REST_Response(
-					array(
+					[
 						'status'  => 'error',
 						'message' => 'Invalid question ID',
-					),
+					],
 					400
 				);
 			}
@@ -208,11 +208,11 @@ class LSAPP_REST_API {
 			if ( 'multiple-choice' === $survey->type ) {
 				$valid_answers = json_decode( $survey->answers, true );
 				if ( ! in_array( $content, $valid_answers, true ) ) {
-					return new WP_REST_Response( array( 'status' => 'success' ), 200 );
+					return new WP_REST_Response( [ 'status' => 'success' ], 200 );
 				}
 			} else {
 				if ( empty( trim( $content ) ) ) {
-					return new WP_REST_Response( array( 'status' => 'success' ), 200 );
+					return new WP_REST_Response( [ 'status' => 'success' ], 200 );
 				}
 			}
 
@@ -222,35 +222,35 @@ class LSAPP_REST_API {
 			$page_path = $this->get_path_from_url( esc_url_raw( $body['page'] ) );
 			$wpdb->insert(
 				$wpdb->prefix . 'litesurveys_submissions',
-				array(
+				[
 					'survey_id' => $survey_id,
 					'page'      => $page_path,
-				),
-				array( '%d', '%s' )
+				],
+				[ '%d', '%s' ]
 			);
 
 			$submission_id = $wpdb->insert_id;
 
 			$wpdb->insert(
 				$wpdb->prefix . 'litesurveys_responses',
-				array(
+				[
 					'submission_id' => $submission_id,
 					'question_id'   => (int) $response['question_id'],
 					'content'      => $content,
-				),
-				array( '%d', '%d', '%s' )
+				],
+				[ '%d', '%d', '%s' ]
 			);
 
 			$wpdb->query( 'COMMIT' );
-			return new WP_REST_Response( array( 'status' => 'success' ), 200 );
+			return new WP_REST_Response( [ 'status' => 'success' ], 200 );
 
-		} catch ( Exception $e ) {
+		} catch ( Exception ) {
 			$wpdb->query( 'ROLLBACK' );
 			return new WP_REST_Response(
-				array(
+				[
 					'status'  => 'error',
 					'message' => 'Server error',
-				),
+				],
 				500
 			);
 		}
