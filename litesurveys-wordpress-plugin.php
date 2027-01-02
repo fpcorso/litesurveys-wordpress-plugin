@@ -98,25 +98,25 @@ class LSAPP_LiteSurveys {
 	 */
 	private function init_hooks() {
 		// Setting up plugin upon activation.
-		register_activation_hook( __FILE__, [ $this, 'activate_plugin' ] );
+		register_activation_hook( __FILE__, $this->activate_plugin(...) );
 
 		// Load translations.
-		add_action( 'init', [ $this, 'load_textdomain' ] );
+		add_action( 'init', $this->load_textdomain(...) );
 
 		// Add Admin code.
-		add_action( 'admin_menu', [ $this, 'add_admin_menu' ] );
-		add_action( 'admin_post_save_survey', [ $this, 'handle_save_survey' ] );
-		add_action( 'admin_post_delete_survey', [ $this, 'handle_delete_survey' ] );
-		add_action( 'admin_post_delete_submission', [ $this, 'handle_delete_submission' ] );
-		add_action( 'admin_notices', [ $this, 'display_admin_notices' ] );
-		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_assets' ] );
-		add_filter( 'plugin_action_links', [ $this, 'plugin_action_links' ], 10, 2 );
+		add_action( 'admin_menu', $this->add_admin_menu(...) );
+		add_action( 'admin_post_save_survey', $this->handle_save_survey(...) );
+		add_action( 'admin_post_delete_survey', $this->handle_delete_survey(...) );
+		add_action( 'admin_post_delete_submission', $this->handle_delete_submission(...) );
+		add_action( 'admin_notices', $this->display_admin_notices(...) );
+		add_action( 'admin_enqueue_scripts', $this->enqueue_admin_assets(...) );
+		add_filter( 'plugin_action_links', $this->plugin_action_links(...), 10, 2 );
 
 		// Add REST API endpoints.
-		add_action( 'rest_api_init', [ $this->rest_api, 'register_rest_routes' ] );
+		add_action( 'rest_api_init', $this->rest_api->register_rest_routes(...) );
 
 		// Add frontend script.
-		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_frontend_assets' ] );
+		add_action( 'wp_enqueue_scripts', $this->enqueue_frontend_assets(...) );
 	}
 
 	/**
@@ -262,7 +262,7 @@ class LSAPP_LiteSurveys {
 			'LiteSurveys',
 			'manage_options',
 			'LSAPP_litesurveys',
-			[ $this, 'render_admin_page' ],
+			$this->render_admin_page(...),
 			'dashicons-chart-bar',
 			30
 		);
@@ -459,9 +459,9 @@ class LSAPP_LiteSurveys {
 				'targets' => [
 					'show'     => sanitize_text_field( wp_unslash( $_POST['targeting_show'] ) ),
 					'includes' => isset( $_POST['includes'] ) ?
-						array_map( 'sanitize_text_field', wp_unslash( $_POST['includes'] ) ) : [],
+						array_map( sanitize_text_field(...), wp_unslash( $_POST['includes'] ) ) : [],
 					'excludes' => isset( $_POST['excludes'] ) ?
-						array_map( 'sanitize_text_field', wp_unslash( $_POST['excludes'] ) ) : [],
+						array_map( sanitize_text_field(...), wp_unslash( $_POST['excludes'] ) ) : [],
 				],
 				'trigger' => [
 					[
@@ -496,7 +496,7 @@ class LSAPP_LiteSurveys {
 			// Prepare answers for multiple choice.
 			$answers = [];
 			if ( 'multiple-choice' === $_POST['question_type'] && ! empty( $_POST['answers'] ) ) {
-				$answers = array_filter( array_map( 'sanitize_text_field', wp_unslash( $_POST['answers'] ) ) );
+				$answers = array_filter( array_map( sanitize_text_field(...), wp_unslash( $_POST['answers'] ) ) );
 				if ( count( $answers ) < 2 ) {
 					throw new Exception( __( 'Multiple choice questions must have at least 2 answers.', 'litesurveys' ) );
 				}

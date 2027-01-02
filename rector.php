@@ -16,12 +16,12 @@ return RectorConfig::configure()
         __DIR__ . '/tests',
         __DIR__ . '/vendor',
     ])
-    ->withPhpSets(php80: true)
-    ->withDeadCodeLevel(1)
-    ->withCodeQualityLevel(1)
-    ->withCodingStyleLevel(1)
-    ->withTypeCoverageLevel(1)
-    ->withTypeCoverageDocblockLevel(1)
+    ->withPhpSets(php81: true)
+    ->withDeadCodeLevel(2)
+    ->withCodeQualityLevel(2)
+    ->withCodingStyleLevel(2)
+    ->withTypeCoverageLevel(2)
+    ->withTypeCoverageDocblockLevel(2)
     ->withSets([
         WordPressLevelSetList::UP_TO_WP_7_2,
     ]);
