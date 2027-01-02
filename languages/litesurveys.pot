@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T17:37:32+00:00\n"
+"POT-Creation-Date: 2027-01-02T17:06:51+00:00\n"
 "Project-Id-Version: LiteSurveys 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/litesurveys-wordpress-plugin\n"
 "X-Domain: litesurveys\n"
@@ -31,94 +31,94 @@ msgstr ""
 msgid "https://litesurveys.com"
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:289
-#: litesurveys-wordpress-plugin.php:619
+#: litesurveys-wordpress-plugin.php:287
+#: litesurveys-wordpress-plugin.php:617
 msgid "Invalid survey ID."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:304
+#: litesurveys-wordpress-plugin.php:302
 msgid "Survey not found."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:452
+#: litesurveys-wordpress-plugin.php:450
 msgid "Survey name is required."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:456
+#: litesurveys-wordpress-plugin.php:454
 msgid "Survey question is required."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:486
+#: litesurveys-wordpress-plugin.php:484
 msgid "Invalid settings data."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:503
+#: litesurveys-wordpress-plugin.php:501
 msgid "Multiple choice questions must have at least 2 answers."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:526
+#: litesurveys-wordpress-plugin.php:524
 msgid "Failed to update survey."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:544
+#: litesurveys-wordpress-plugin.php:542
 msgid "Failed to update survey question."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:550
-#: litesurveys-wordpress-plugin.php:565
+#: litesurveys-wordpress-plugin.php:548
+#: litesurveys-wordpress-plugin.php:563
 msgid "Failed to create survey question."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:557
+#: litesurveys-wordpress-plugin.php:555
 msgid "Failed to create survey."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:615
-#: litesurveys-wordpress-plugin.php:692
+#: litesurveys-wordpress-plugin.php:613
+#: litesurveys-wordpress-plugin.php:690
 msgid "Security check failed."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:638
+#: litesurveys-wordpress-plugin.php:636
 msgid "Failed to delete survey."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:696
+#: litesurveys-wordpress-plugin.php:694
 msgid "Invalid submission ID."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:715
+#: litesurveys-wordpress-plugin.php:713
 msgid "Failed to delete submission."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:777
+#: litesurveys-wordpress-plugin.php:775
 msgid "Survey published successfully."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:781
+#: litesurveys-wordpress-plugin.php:779
 msgid "Survey unpublished."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:785
+#: litesurveys-wordpress-plugin.php:783
 msgid "Survey saved successfully."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:789
+#: litesurveys-wordpress-plugin.php:787
 msgid "Survey deleted successfully."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:793
+#: litesurveys-wordpress-plugin.php:791
 msgid "Submission deleted successfully."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:799
+#: litesurveys-wordpress-plugin.php:797
 msgid "An error occurred while processing your request."
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:855
+#: litesurveys-wordpress-plugin.php:853
 msgid "Surveys"
 msgstr ""
 
-#: litesurveys-wordpress-plugin.php:900
+#: litesurveys-wordpress-plugin.php:898
 #: views/admin/survey-edit.php:5
 #: views/admin/survey-submissions.php:5
 #: views/admin/surveys-admin.php:5
