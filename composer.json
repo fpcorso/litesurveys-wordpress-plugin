@@ -14,7 +14,9 @@
         "phpcompatibility/phpcompatibility-wp": "^2.1.8",
         "wp-cli/i18n-command": "^3.1.1",
         "phpstan/phpstan": "^2.1",
-        "szepeviktor/phpstan-wordpress": "^2.0"
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "rector/rector": "^2.9",
+        "fsylum/rector-wordpress": "^1.4"
     },
     "config": {
         "allow-plugins": {
@@ -27,6 +29,8 @@
         "phpcs-fix": "phpcbf --standard=WordPress",
         "phpcompat": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 8.3-",
         "phpstan": "phpstan analyse --memory-limit=512M",
+        "rector": "rector process",
+        "rector-dry-run": "rector process --dry-run",
         "make-pot": "wp i18n make-pot . languages/litesurveys.pot --exclude=node_modules,vendor,tests",
         "make-json": "wp i18n make-json languages",
         "translate": [
