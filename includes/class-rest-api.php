@@ -244,7 +244,7 @@ class LSAPP_REST_API {
 			$wpdb->query( 'COMMIT' );
 			return new WP_REST_Response( [ 'status' => 'success' ], 200 );
 
-		} catch ( Exception $e ) {
+		} catch ( Exception ) {
 			$wpdb->query( 'ROLLBACK' );
 			return new WP_REST_Response(
 				[

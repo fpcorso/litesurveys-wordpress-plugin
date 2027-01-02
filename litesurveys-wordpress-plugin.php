@@ -226,7 +226,7 @@ class LSAPP_LiteSurveys {
 	 * @param string $hook The current admin page.
 	 */
 	public function enqueue_admin_assets( $hook ) {
-		if ( false === strpos( $hook, 'litesurveys' ) ) {
+		if ( !str_contains( $hook, 'litesurveys' ) ) {
 			return;
 		}
 
