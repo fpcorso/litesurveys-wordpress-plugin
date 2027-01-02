@@ -16,6 +16,7 @@ return RectorConfig::configure()
         __DIR__ . '/tests',
         __DIR__ . '/vendor',
     ])
+    ->withCache(cacheDirectory: '/tmp/rector')
     ->withPhpSets(php83: true)
     ->withDeadCodeLevel(6)
     ->withCodeQualityLevel(6)

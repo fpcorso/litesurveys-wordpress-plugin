@@ -1,4 +1,4 @@
-name: PHPStan
+name: Analysis
 
 on:
   pull_request:
@@ -7,8 +7,8 @@ on:
     branches: [ main ]
 
 jobs:
-  phpstan:
-    name: PHPStan
+  analysis:
+    name: Analysis
     runs-on: ubuntu-latest
 
     steps:
@@ -26,3 +26,16 @@ jobs:
 
       - name: Run PHPStan
         run: composer phpstan
+
+      - name: Cache Rector
+        uses: actions/cache@v6
+        with:
+          path: /tmp/rector
+          key: ${{ runner.os }}-rector-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-rector-
+
+      - name: Run Rector (dry run)
+        run: |
+          mkdir -p /tmp/rector
+          vendor/bin/rector process --dry-run --no-progress-bar
